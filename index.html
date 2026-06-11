@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Corazón para Ani</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            /* Solución para Safari en iOS (Dynamic Viewport Height) */
+            height: 100dvh; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #000000;
+            /* Evita scroll vertical y horizontal en cualquier celular */
+            overflow: hidden; 
+            position: relative;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent; /* Quita el cuadro azul al tocar en móviles */
+        }
+
+        /* --- CONTENEDOR RESPONSIVO DEL CORAZÓN --- */
+        .bloque-central {
+            position: relative;
+            /* Tamaño optimizado y responsivo para celulares pequeños */
+            width: 65vw;  
+            height: 65vw;
+            max-width: 280px;
+            max-height: 280px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: latido 1.2s infinite alternate ease-in-out;
+            z-index: 2;
+            cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+            /* Filtros de brillo compatibles con navegadores antiguos/Safari */
+            -webkit-filter: drop-shadow(0 0 15px #ff004f) drop-shadow(0 0 30px #ff004f);
+            filter: drop-shadow(0 0 15px #ff004f) drop-shadow(0 0 30px #ff004f);
+            transition: transform 0.3s;
+        }
+
+        /* Ajuste de tamaño para computadoras y tablets grandes */
+        @media (min-width: 768px) {
+            .bloque-central {
+                width: 380px;
+                height: 380px;
+                max-width: 380px;
+                max-height: 380px;
+                -webkit-filter: drop-shadow(0 0 20px #ff004f) drop-shadow(0 0 40px #ff004f);
+                filter: drop-shadow(0 0 20px #ff004f) drop-shadow(0 0 40px #ff004f);
+            }
+        }
+
+        /* Imagen recortada en forma de corazón (Compatibilidad Universal) */
+        .imagen-corazon {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Reemplazo de SVG por propiedad nativa CSS compatible con iOS Safari y Android Chrome */
+            -webkit-clip-path: path("M 140 42 C 106.4 -5.6 0 0 0 89.6 C 0 176.4 114.8 221.2 140 266 C 165.2 221.2 280 176.4 280 89.6 C 280 0 173.6 -5.6 140 42 Z");
+            clip-path: path("M 140 42 C 106.4 -5.6 0 0 0 89.6 C 0 176.4 114.8 221.2 140 266 C 165.2 221.2 280 176.4 280 89.6 C 280 0 173.6 -5.6 140 42 Z");
+            /* Ajuste de escala interna del path */
+            transform: scale(calc(1 / 280));
+            transform-origin: top left;
+            width: 280px;
+            height: 266px;
+            position: absolute;
+        }
+
+        /* Corrección de escala para que se adapte al contenedor */
+        .bloque-central .imagen-corazon {
+            width: 280px;
+            height: 266px;
+            transform: scale(calc(100 / 280));
+            transform-origin: center center;
+        }
+        
+        /* Ajuste fino de la proporción en pantallas grandes */
+        @media (min-width: 768px) {
+            .bloque-central .imagen-corazon {
+                transform: scale(calc(380 / 280));
+            }
+        }
+        @media (max-width: 767px) {
+            .bloque-central .imagen-corazon {
+                /* Se adapta dinámicamente al tamaño responsive del móvil */
+                transform: scale(calc(65vw / 280));
+            }
+        }
+
+        @keyframes latido {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.06); }
+        }
+
+        /* --- TEXTO DE ESTEBAN --- */
+        .firma-esteban {
+            position: absolute;
+            bottom: 6%; /* En porcentaje para que nunca se desborde sin importar la pantalla */
+            color: #ffffff;
+            font-size: 1.1rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            z-index: 3;
+            text-shadow: 0 0 8px rgba(255, 0, 127, 0.6), 0 0 15px rgba(255, 0, 127, 0.4);
+            text-align: center;
+            user-select: none;
+            -webkit-user-select: none;
+            width: 100%;
+            padding: 0 10px;
+        }
+
+        @media (min-width: 768px) {
+            .firma-esteban {
+                font-size: 1.4rem;
+                bottom: 8%;
+            }
+        }
+
+        /* --- ESTILOS PARA LA LLUVIA --- */
+        .te-amo {
+            position: absolute;
+            color: #ff007f;
+            font-weight: bold;
+            pointer-events: none;
+            animation: caida linear forwards;
+            z-index: 1;
+            white-space: nowrap;
+            text-shadow: 0 0 5px #ff007f, 0 0 10px #ff007f; 
+            will-change: transform, top; /* Optimización de rendimiento para hardware móvil */
+        }
+
+        @keyframes caida {
+            0% {
+                top: -50px;
+                transform: translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% {
+                top: 105vh;
+                top: 105dvh;
+                transform: translateX(20px) rotate(10deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bloque-central">
+        <img src="ani.jpeg" alt="Foto Corazón" class="imagen-corazon">
+    </div>
+
+    <div class="firma-esteban">
+        Con mucho amor de Esteban ❤️
+    </div>
+
+    <script>
+        function crearLluvia() {
+            // Evita saturar de elementos si el usuario cambia de pestaña (ahorra batería)
+            if (document.hidden) return;
+
+            const texto = document.createElement('div');
+            texto.classList.add('te-amo');
+            texto.innerText = '💕 I love you Ani 😍';
+
+            // Posicionamiento seguro en píxeles para evitar bugs de 'vw' en navegadores móviles
+            const anchoPantalla = window.innerWidth;
+            const margenSeguro = anchoPantalla < 768 ? 120 : 180; 
+            const xPos = Math.random() * (anchoPantalla - margenSeguro);
+            texto.style.left = xPos + 'px';
+
+            // Tamaño adaptable
+            const esMovil = anchoPantalla < 768;
+            const tamano = esMovil ? (Math.random() * 6 + 12) : (Math.random() * 10 + 16);
+            texto.style.fontSize = tamano + 'px';
+
+            const duracion = Math.random() * 3 + 3;
+            texto.style.animationDuration = duracion + 's';
+
+            document.body.appendChild(texto);
+
+            // Remueve el elemento exactamente cuando termina para no consumir memoria
+            setTimeout(() => {
+                texto.remove();
+            }, duracion * 1000);
+        }
+
+        // Ejecución optimizada
+        setInterval(crearLluvia, 200);
+    </script>
+
+</body>
+</html>
